@@ -129,8 +129,9 @@ function drawToCanvas(
 }
 
 /**
- * Renders protected graduation photos onto a HiDPI <canvas> fetched via authenticated
- * same-origin X-Media-Request headers — leaves no clickable <img src="..."> URL in DOM.
+ * Renders protected graduation photos onto a HiDPI <canvas> hidden inside a
+ * closed Shadow DOM so document.querySelector('canvas') cannot locate it,
+ * paired with locked-down canvas export APIs and authenticated /api/media fetches.
  */
 export function ProtectedImage({
   src,
@@ -139,9 +140,40 @@ export function ProtectedImage({
   fit = 'cover',
   onError,
 }: ProtectedImageProps) {
+  const hostRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const sourceRef = useRef<DecodedSource | null>(null);
   const [loaded, setLoaded] = useState(false);
+
+  // Mount canvas inside a closed Shadow Root once
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host || canvasRef.current) return;
+
+    const shadow = host.attachShadow({ mode: 'closed' });
+    const style = document.createElement('style');
+    style.textContent = `
+      :host { display: block; width: 100%; height: 100%; }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        pointer-events: none;
+      }
+    `;
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    shadow.appendChild(style);
+    shadow.appendChild(canvas);
+    canvasRef.current = canvas;
+
+    if (sourceRef.current) {
+      drawToCanvas(canvas, sourceRef.current, fit);
+    }
+  }, [fit]);
 
   useEffect(() => {
     let cancelled = false;
@@ -168,8 +200,8 @@ export function ProtectedImage({
   }, [src, fit, onError]);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || typeof ResizeObserver === 'undefined') return;
+    const host = hostRef.current;
+    if (!host || typeof ResizeObserver === 'undefined') return;
 
     const observer = new ResizeObserver(() => {
       if (sourceRef.current && canvasRef.current) {
@@ -177,13 +209,13 @@ export function ProtectedImage({
       }
     });
 
-    observer.observe(canvas);
+    observer.observe(host);
     return () => observer.disconnect();
   }, [fit]);
 
   return (
-    <canvas
-      ref={canvasRef}
+    <div
+      ref={hostRef}
       role="img"
       aria-label={alt}
       onContextMenu={(e) => e.preventDefault()}
