@@ -4,11 +4,12 @@ import { INVITATION_DATA } from '../data/invitationData';
 import { LilyCrest, StarSparkIcon } from './LilyOrnament';
 
 interface EnvelopeOpeningProps {
+  onOpenStart?: () => void;
   onOpened: () => void;
   reducedMotion: boolean;
 }
 
-export function EnvelopeOpening({ onOpened, reducedMotion }: EnvelopeOpeningProps) {
+export function EnvelopeOpening({ onOpenStart, onOpened, reducedMotion }: EnvelopeOpeningProps) {
   const [phase, setPhase] = useState<'sealed' | 'opening' | 'fading'>('sealed');
   const timersRef = useRef<number[]>([]);
   const finishedRef = useRef(false);
@@ -30,6 +31,8 @@ export function EnvelopeOpening({ onOpened, reducedMotion }: EnvelopeOpeningProp
   };
 
   const handleOpen = () => {
+    onOpenStart?.();
+
     if (phase !== 'sealed') {
       completeImmediately();
       return;

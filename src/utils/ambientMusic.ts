@@ -44,8 +44,8 @@ export class AmbientMusicController {
     return this.playing;
   }
 
-  public async play(): Promise<void> {
-    if (this.playing) return;
+  public async play(): Promise<boolean> {
+    if (this.playing) return true;
 
     if (this.customAudioUrl) {
       if (!this.audioEl) {
@@ -57,9 +57,14 @@ export class AmbientMusicController {
       try {
         await this.audioEl.play();
         this.playing = true;
-        return;
-      } catch {
-        // Fall through to synthesized chime if audio file cannot play
+        return true;
+      } catch (err) {
+        // If browser blocked autoplay prior to user gesture, don't fake playing state
+        const errorName = err instanceof DOMException ? err.name : '';
+        if (errorName === 'NotAllowedError') {
+          return false;
+        }
+        // For actual media load/decode errors, fall through to synthesized chime
       }
     }
 
@@ -67,14 +72,21 @@ export class AmbientMusicController {
       window.AudioContext ||
       (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioContextCtor) {
-      return;
+      return false;
     }
 
     if (!this.audioCtx) {
       this.audioCtx = new AudioContextCtor();
     }
     if (this.audioCtx.state === 'suspended') {
-      await this.audioCtx.resume();
+      try {
+        await this.audioCtx.resume();
+      } catch {
+        return false;
+      }
+    }
+    if (this.audioCtx.state !== 'running') {
+      return false;
     }
 
     this.playing = true;
@@ -83,6 +95,7 @@ export class AmbientMusicController {
       if (!this.playing) return;
       this.triggerSoftNote();
     }, 1450);
+    return true;
   }
 
   public pause(): void {

@@ -32,11 +32,52 @@ export default function App() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
   const musicControllerRef = useRef<AmbientMusicController | null>(null);
+  const userMutedRef = useRef(false);
+
+  const tryStartMusic = async () => {
+    if (userMutedRef.current) return;
+    const controller = musicControllerRef.current;
+    if (!controller || controller.isPlaying()) return;
+    const started = await controller.play();
+    if (started) {
+      setIsMusicPlaying(true);
+    }
+  };
 
   useEffect(() => {
     const controller = new AmbientMusicController(INVITATION_DATA.audio.customAudioUrl);
     musicControllerRef.current = controller;
+
+    // Attempt autoplay immediately; if browser requires a user gesture, start on first interaction
+    const handleFirstInteraction = (event: Event) => {
+      if (userMutedRef.current || controller.isPlaying()) return;
+      if (
+        event.target instanceof Element &&
+        event.target.closest('button[aria-pressed]')
+      ) {
+        return;
+      }
+      void controller.play().then((started) => {
+        if (started) {
+          setIsMusicPlaying(true);
+          window.removeEventListener('pointerdown', handleFirstInteraction);
+          window.removeEventListener('keydown', handleFirstInteraction);
+        }
+      });
+    };
+
+    void controller.play().then((started) => {
+      if (started) {
+        setIsMusicPlaying(true);
+      } else {
+        window.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
+        window.addEventListener('keydown', handleFirstInteraction);
+      }
+    });
+
     return () => {
+      window.removeEventListener('pointerdown', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
       controller.dispose();
       musicControllerRef.current = null;
     };
@@ -46,6 +87,7 @@ export default function App() {
     const controller = musicControllerRef.current;
     if (!controller) return;
     const playing = await controller.toggle();
+    userMutedRef.current = !playing;
     setIsMusicPlaying(playing);
   };
 
@@ -59,6 +101,9 @@ export default function App() {
           <EnvelopeOpening
             key="envelope-opening"
             reducedMotion={prefersReducedMotion}
+            onOpenStart={() => {
+              void tryStartMusic();
+            }}
             onOpened={() => {
               setIsEnvelopeOpened(true);
               window.scrollTo({ top: 0, behavior: 'auto' });
