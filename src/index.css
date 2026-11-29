@@ -29,6 +29,26 @@
     background-color: #140E0A;
     color: #F5F3F0;
     text-rendering: optimizeLegibility;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Cho phép khách mời vẫn nhập/chỉnh sửa nội dung trong ô form RSVP */
+  input,
+  textarea {
+    user-select: text;
+    -webkit-user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  /* Chặn kéo thả, nhấn giữ lưu ảnh trên điện thoại và click chuột phải vào ảnh */
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    pointer-events: none;
   }
 
   /* Accessible keyboard focus indicator (2px visible focus ring per spec) */
