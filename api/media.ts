@@ -90,7 +90,7 @@ export async function GET(request: Request): Promise<Response> {
       headers: {
         'Content-Type': 'image/jpeg',
         'Content-Disposition': 'inline',
-        'Cache-Control': 'private, no-store, no-cache, must-revalidate',
+        'Cache-Control': 'private, max-age=300',
         'X-Content-Type-Options': 'nosniff',
         'Cross-Origin-Resource-Policy': 'same-origin',
       },

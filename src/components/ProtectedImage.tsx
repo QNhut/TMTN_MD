@@ -11,6 +11,15 @@ interface ProtectedImageProps {
 type DecodedSource = ImageBitmap | HTMLImageElement;
 
 const decodedCache = new Map<string, Promise<DecodedSource>>();
+const resolvedCache = new Map<string, DecodedSource>();
+
+export function preloadProtectedImages(urls: readonly string[]): void {
+  for (const url of urls) {
+    if (url) {
+      void loadProtectedImage(url).catch(() => {});
+    }
+  }
+}
 
 function loadProtectedImage(src: string): Promise<DecodedSource> {
   const cached = decodedCache.get(src);
@@ -20,7 +29,6 @@ function loadProtectedImage(src: string): Promise<DecodedSource> {
     const response = await fetch(src, {
       method: 'GET',
       credentials: 'same-origin',
-      cache: 'no-store',
       headers: {
         'X-Media-Request': '1',
       },
@@ -32,27 +40,19 @@ function loadProtectedImage(src: string): Promise<DecodedSource> {
 
     const blob = await response.blob();
 
+    let decoded: DecodedSource;
     if (typeof createImageBitmap === 'function') {
       try {
-        return await createImageBitmap(blob);
+        decoded = await createImageBitmap(blob);
       } catch {
-        // Fallback to HTMLImageElement below
+        decoded = await decodeViaImageElement(blob);
       }
+    } else {
+      decoded = await decodeViaImageElement(blob);
     }
 
-    return await new Promise<HTMLImageElement>((resolve, reject) => {
-      const objectUrl = URL.createObjectURL(blob);
-      const img = new Image();
-      img.onload = () => {
-        URL.revokeObjectURL(objectUrl);
-        resolve(img);
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(objectUrl);
-        reject(new Error('Image decode failed'));
-      };
-      img.src = objectUrl;
-    });
+    resolvedCache.set(src, decoded);
+    return decoded;
   })();
 
   promise.catch(() => {
@@ -61,6 +61,22 @@ function loadProtectedImage(src: string): Promise<DecodedSource> {
 
   decodedCache.set(src, promise);
   return promise;
+}
+
+function decodeViaImageElement(blob: Blob): Promise<HTMLImageElement> {
+  return new Promise<HTMLImageElement>((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(img);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error('Image decode failed'));
+    };
+    img.src = objectUrl;
+  });
 }
 
 function getSourceDimensions(source: DecodedSource): { width: number; height: number } {
@@ -142,8 +158,9 @@ export function ProtectedImage({
 }: ProtectedImageProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const sourceRef = useRef<DecodedSource | null>(null);
-  const [loaded, setLoaded] = useState(false);
+  const preloaded = resolvedCache.get(src) ?? null;
+  const sourceRef = useRef<DecodedSource | null>(preloaded);
+  const [loaded, setLoaded] = useState(Boolean(preloaded));
 
   // Mount canvas inside a closed Shadow Root once
   useEffect(() => {
@@ -177,6 +194,16 @@ export function ProtectedImage({
 
   useEffect(() => {
     let cancelled = false;
+    const cached = resolvedCache.get(src);
+    if (cached) {
+      sourceRef.current = cached;
+      setLoaded(true);
+      if (canvasRef.current) {
+        drawToCanvas(canvasRef.current, cached, fit);
+      }
+      return;
+    }
+
     setLoaded(false);
 
     loadProtectedImage(src)

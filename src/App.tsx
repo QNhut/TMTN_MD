@@ -12,6 +12,7 @@ import { PhotoGallerySection } from './components/PhotoGallerySection';
 import { EventInfoSection } from './components/EventInfoSection';
 import { RsvpSection } from './components/RsvpSection';
 import { FooterSection } from './components/FooterSection';
+import { preloadProtectedImages } from './components/ProtectedImage';
 
 function getInitialSearchParams(): { autostart: boolean; recipientGroup: ReturnType<typeof parseRecipientGroup> } {
   if (typeof window === 'undefined') {
@@ -43,6 +44,11 @@ export default function App() {
       setIsMusicPlaying(true);
     }
   };
+
+  useEffect(() => {
+    // Tải trước 4 ảnh nền ngay khi màn hình phong bì xuất hiện để mở thiệp là hiện tức thì
+    preloadProtectedImages(INVITATION_DATA.gallery.photos.map((photo) => photo.src));
+  }, []);
 
   useEffect(() => {
     const controller = new AmbientMusicController(INVITATION_DATA.audio.customAudioUrl);

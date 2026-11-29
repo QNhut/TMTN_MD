@@ -280,7 +280,7 @@ async function createServer() {
       const bytes = await fs.readFile(filePath);
       res.setHeader('Content-Type', 'image/jpeg');
       res.setHeader('Content-Disposition', 'inline');
-      res.setHeader('Cache-Control', 'private, no-store, no-cache, must-revalidate');
+      res.setHeader('Cache-Control', 'private, max-age=300');
       res.send(bytes);
     } catch {
       res.status(404).type('text/plain').send('Not Found');
