@@ -264,7 +264,7 @@ export function PhotoGallerySection({
               {/* Top close bar */}
               <div className="mb-3 flex w-full items-center justify-between text-[#F5F3F0]">
                 <p className="text-xs tracking-[0.2em] uppercase text-[#E8B4C4]/85 tabular-nums">
-                  {activePhotoIndex + 1} / {allPhotos.length} · {currentLightboxPhoto.chapter}
+                  {activePhotoIndex + 1} / {allPhotos.length} · {currentLightboxPhoto.lightboxLabel}
                 </p>
                 <button
                   type="button"

@@ -75,7 +75,8 @@ export const INVITATION_DATA = {
         id: 'call-under-stars',
         src: '/assets/aistudio/175780_H006_______H002-18________aac72fef.jpg',
         alt: 'Nguyễn Thị Mộng Diễm cầm điện thoại cổ điển dưới bầu trời sao cùng bó hoa ly hồng',
-        chapter: 'Khung hình 01 · Lời hẹn',
+        chapter: '01 · Lời hẹn',
+        lightboxLabel: 'Lời hẹn',
         caption: 'Cuộc gọi từ bầu trời sao',
         story:
           'Một lời hẹn dịu dàng gửi đi dưới bầu trời đêm đầy sao — mời bạn đến chung vui trong ngày mình khép lại những năm tháng sinh viên.',
@@ -88,6 +89,7 @@ export const INVITATION_DATA = {
         src: '/assets/aistudio/175590_H006_______H002-18________0c42d828.jpg',
         alt: 'Nguyễn Thị Mộng Diễm mỉm cười ôm bó hoa ly hồng trong lễ phục tốt nghiệp',
         chapter: '01 · Hoa ly tháng Mười Hai',
+        lightboxLabel: 'Hoa ly tháng Mười Hai',
         caption: 'Giữ lại sắc hồng dịu dàng của ngày trưởng thành',
         story:
           'Bó hoa ly hồng trên tay như lời chúc đầu tiên cho chặng đường mới — nhẹ nhàng, thơm ngát và đầy hy vọng. Khoảnh khắc khoác lên mình chiếc áo tốt nghiệp cũng là lúc lòng thấy bình yên nhất.',
@@ -100,6 +102,7 @@ export const INVITATION_DATA = {
         src: '/assets/aistudio/175930_H006_______H002-18________b4448c54.jpg',
         alt: 'Nguyễn Thị Mộng Diễm nhắm mắt mỉm cười dịu dàng bên bó hoa ly hồng dưới bầu trời sao',
         chapter: '02 · Bình yên',
+        lightboxLabel: 'Bình yên',
         caption: 'Lắng nghe thanh xuân khẽ đi qua',
         story:
           'Nhắm mắt một giây để ghi nhớ trọn vẹn mùi hương hoa ly, ánh đèn dịu nhẹ và biết ơn những người đã thương mình suốt quãng đời sinh viên.',
@@ -112,6 +115,7 @@ export const INVITATION_DATA = {
         src: '/assets/aistudio/175800_H006_______H002-18________213a82f8.jpg',
         alt: 'Nguyễn Thị Mộng Diễm rạng rỡ trong áo tốt nghiệp xanh navy và dải lụa đỏ',
         chapter: '03 · Rạng rỡ',
+        lightboxLabel: 'Rạng rỡ',
         caption: 'Vẫn giữ nguyên nụ cười hồn nhiên năm ấy',
         story:
           'Dù sắp bước vào một bầu trời mới thật rộng lớn, mình vẫn mong giữ mãi sự vô tư và niềm vui rạng rỡ như khoảnh khắc này.',
