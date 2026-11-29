@@ -22,18 +22,18 @@ export interface PlaceholderSlot {
 }
 
 export const INVITATION_DATA = {
-  concept: 'A Little Note Under The Stars',
+  concept: 'Lời Nhắn Nhỏ Dưới Bầu Trời Sao',
   conceptSubtitleVi: 'Cuộc gọi từ bầu trời sao',
   brandMark: 'Mộng Diễm',
   envelope: {
-    eyebrow: 'A Little Invitation For You',
+    eyebrow: 'Thiệp Mời Nhỏ Gửi Đến Bạn',
     subtitle: 'Nguyễn Thị Mộng Diễm · 08.12.2026',
     openButtonLabel: 'Mở thiệp',
     skipHint: 'Chạm vào màn hình để bỏ qua hiệu ứng',
     monogram: 'MD',
   },
   hero: {
-    kicker: 'A LITTLE NOTE UNDER THE STARS',
+    kicker: 'LỜI NHẮN NHỎ DƯỚI BẦU TRỜI SAO',
     invitationLabel: 'THIỆP MỜI',
     title: 'Tốt nghiệp',
     fullInvitationHeading: 'THIỆP MỜI TỐT NGHIỆP',
@@ -126,7 +126,7 @@ export const INVITATION_DATA = {
     ],
   },
   letter: {
-    eyebrow: 'THE LETTER',
+    eyebrow: 'LÁ THƯ NHỎ',
     dateline: 'TP. Hồ Chí Minh, tháng 12 năm 2026',
     variants: {
       default: {
@@ -185,7 +185,7 @@ export const INVITATION_DATA = {
     } satisfies Record<RecipientGroupKey, LetterCopy>,
   },
   event: {
-    eyebrow: 'SAVE THE DATE',
+    eyebrow: 'LƯU LẠI NGÀY HẸN',
     heading: 'Hẹn bạn ở ngày đặc biệt',
     // 10:30 - 13:00 giờ Việt Nam (UTC+7), Thứ Ba ngày 08/12/2026
     startIso: '2026-12-08T10:30:00+07:00',
@@ -204,12 +204,12 @@ export const INVITATION_DATA = {
     mapsQuery: 'Nhà hát Hòa Bình, 240 đường 3 Tháng 2, TP. Hồ Chí Minh',
     calendarTitle: 'Lễ Tốt Nghiệp – Nguyễn Thị Mộng Diễm',
     calendarDetails:
-      'A Little Note Under The Stars – Lễ tốt nghiệp của Nguyễn Thị Mộng Diễm. Rất mong bạn có mặt để cùng chia sẻ niềm vui và lưu lại kỷ niệm thật đẹp.',
-    mapsButtonLabel: 'Mở Google Maps',
-    calendarButtonLabel: 'Thêm vào Google Calendar',
+      'Lời nhắn nhỏ dưới bầu trời sao – Lễ tốt nghiệp của Nguyễn Thị Mộng Diễm. Rất mong bạn có mặt để cùng chia sẻ niềm vui và lưu lại kỷ niệm thật đẹp.',
+    mapsButtonLabel: 'Mở bản đồ chỉ đường',
+    calendarButtonLabel: 'Thêm vào lịch hẹn',
   },
   rsvp: {
-    eyebrow: 'A NOTE BACK TO ME',
+    eyebrow: 'LỜI HỒI ĐÁP',
     heading: 'Bạn sẽ đến chứ?',
     nameLabel: 'Họ và tên',
     namePlaceholder: 'Nhập họ và tên của bạn',
@@ -231,7 +231,7 @@ export const INVITATION_DATA = {
   footer: {
     line1: 'Cảm ơn vì đã là một phần trong hành trình của mình.',
     line2: 'Hẹn gặp bạn nhé!',
-    signature: 'WITH LOVE · MỘNG DIỄM · 08.12.2026',
+    signature: 'THƯƠNG MẾN · MỘNG DIỄM · 08.12.2026',
   },
   audio: {
     /**
