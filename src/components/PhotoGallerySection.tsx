@@ -197,9 +197,6 @@ export function PhotoGallerySection({
                     <span style={{ fontFamily: 'var(--font-letter)' }} className="italic">
                       {entry.photo.chapter}
                     </span>
-                    <span className="tracking-[0.16em] text-[#9C2527]/75 tabular-nums">
-                      {entry.photo.indexLabel} / 04
-                    </span>
                   </div>
                 </div>
 
