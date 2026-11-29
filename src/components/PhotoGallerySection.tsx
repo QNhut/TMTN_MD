@@ -193,9 +193,12 @@ export function PhotoGallerySection({
                     </span>
                   </button>
 
-                  <div className="mt-2.5 flex items-center justify-between px-1.5 text-[11px] text-[#54251A]/75">
+                  <div className="mt-2.5 flex items-center justify-between gap-2 px-1.5 text-[11px] text-[#54251A]/75">
                     <span style={{ fontFamily: 'var(--font-letter)' }} className="italic">
                       {entry.photo.chapter}
+                    </span>
+                    <span className="text-[10px] tracking-[0.14em] uppercase text-[#54251A]/55 whitespace-nowrap">
+                      {entry.photo.stamp}
                     </span>
                   </div>
                 </div>

@@ -80,6 +80,7 @@ export const INVITATION_DATA = {
         story:
           'Một lời hẹn dịu dàng gửi đi dưới bầu trời đêm đầy sao — mời bạn đến chung vui trong ngày mình khép lại những năm tháng sinh viên.',
         indexLabel: '01',
+        stamp: '08 · 12 · 2026',
         featuredInHero: true,
       },
       {
@@ -91,6 +92,7 @@ export const INVITATION_DATA = {
         story:
           'Bó hoa ly hồng trên tay như lời chúc đầu tiên cho chặng đường mới — nhẹ nhàng, thơm ngát và đầy hy vọng. Khoảnh khắc khoác lên mình chiếc áo tốt nghiệp cũng là lúc lòng thấy bình yên nhất.',
         indexLabel: '02',
+        stamp: '08 · 12 · 2026',
         featuredInHero: false,
       },
       {
@@ -102,6 +104,7 @@ export const INVITATION_DATA = {
         story:
           'Nhắm mắt một giây để ghi nhớ trọn vẹn mùi hương hoa ly, ánh đèn dịu nhẹ và biết ơn những người đã thương mình suốt quãng đời sinh viên.',
         indexLabel: '03',
+        stamp: 'Ký ức thanh xuân',
         featuredInHero: false,
       },
       {
@@ -113,6 +116,7 @@ export const INVITATION_DATA = {
         story:
           'Dù sắp bước vào một bầu trời mới thật rộng lớn, mình vẫn mong giữ mãi sự vô tư và niềm vui rạng rỡ như khoảnh khắc này.',
         indexLabel: '04',
+        stamp: 'Chặng đường mới',
         featuredInHero: false,
       },
     ],
