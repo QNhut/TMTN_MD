@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { motion } from 'motion/react';
 import { INVITATION_DATA } from '../data/invitationData';
+import { ProtectedImage } from './ProtectedImage';
 
 interface HeroSectionProps {
   reducedMotion: boolean;
@@ -46,12 +47,11 @@ export function HeroSection({ reducedMotion, onSelectPhoto }: HeroSectionProps) 
                 aria-label="Phóng to ảnh chân dung tốt nghiệp của Nguyễn Thị Mộng Diễm"
                 className="relative block aspect-[3/2] w-full cursor-pointer overflow-hidden rounded-xl border border-[#54251A]/15 bg-[#140E0A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9C2527]"
               >
-                <img
+                <ProtectedImage
                   src={portrait.imageUrl!}
                   alt={portrait.alt}
-                  referrerPolicy="no-referrer"
                   onError={() => setImageFailed(true)}
-                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
                 <div
                   aria-hidden="true"

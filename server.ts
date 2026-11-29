@@ -237,6 +237,56 @@ async function createServer() {
     res.json({ ok: true });
   });
 
+  const ALLOWED_PRIVATE_MEDIA: Record<string, string> = {
+    '1': 'photo-1.jpg',
+    '2': 'photo-2.jpg',
+    '3': 'photo-3.jpg',
+    '4': 'photo-4.jpg',
+  };
+
+  app.get('/api/media', async (req, res) => {
+    if (req.headers['x-media-request'] !== '1') {
+      res.status(403).type('text/plain').send('Forbidden');
+      return;
+    }
+
+    const host = (req.headers['x-forwarded-host'] || req.headers.host || '').toString().toLowerCase();
+    const referer = (req.headers.referer || '').toString();
+    let refererValid = false;
+    try {
+      refererValid = Boolean(referer && host && new URL(referer).host.toLowerCase() === host);
+    } catch {
+      refererValid = false;
+    }
+    if (!refererValid) {
+      res.status(403).type('text/plain').send('Forbidden');
+      return;
+    }
+
+    const id = typeof req.query.id === 'string' ? req.query.id.trim() : '';
+    const filename = ALLOWED_PRIVATE_MEDIA[id];
+    if (!filename) {
+      res.status(404).type('text/plain').send('Not Found');
+      return;
+    }
+
+    try {
+      const mediaDir = path.resolve(__dirname, 'private-media');
+      const filePath = path.resolve(mediaDir, filename);
+      if (!filePath.startsWith(mediaDir + path.sep)) {
+        res.status(403).type('text/plain').send('Forbidden');
+        return;
+      }
+      const bytes = await fs.readFile(filePath);
+      res.setHeader('Content-Type', 'image/jpeg');
+      res.setHeader('Content-Disposition', 'inline');
+      res.setHeader('Cache-Control', 'private, no-store, no-cache, must-revalidate');
+      res.send(bytes);
+    } catch {
+      res.status(404).type('text/plain').send('Not Found');
+    }
+  });
+
   app.post('/api/rsvp', async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     const clientIp = req.ip || 'unknown';

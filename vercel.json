@@ -6,6 +6,9 @@
   "functions": {
     "api/rsvp.ts": {
       "maxDuration": 30
+    },
+    "api/media.ts": {
+      "includeFiles": "private-media/**"
     }
   },
   "headers": [

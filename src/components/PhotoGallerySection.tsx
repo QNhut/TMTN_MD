@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { INVITATION_DATA } from '../data/invitationData';
 import { LilyCrest } from './LilyOrnament';
+import { ProtectedImage } from './ProtectedImage';
 
 interface PhotoGallerySectionProps {
   reducedMotion: boolean;
@@ -106,12 +107,10 @@ export function PhotoGallerySection({
                   aria-label={`Xem lớn ảnh: ${leadMoment.photo.caption}`}
                   className="relative block aspect-[3/2] w-full cursor-pointer overflow-hidden rounded-xl bg-[#140E0A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9C2527]"
                 >
-                  <img
+                  <ProtectedImage
                     src={leadMoment.photo.src}
                     alt={leadMoment.photo.alt}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                    className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                   />
                   <span
                     aria-hidden="true"
@@ -178,12 +177,10 @@ export function PhotoGallerySection({
                     aria-label={`Xem lớn ảnh: ${entry.photo.caption}`}
                     className="relative block aspect-[3/2] w-full cursor-pointer overflow-hidden rounded-xl bg-[#140E0A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9C2527]"
                   >
-                    <img
+                    <ProtectedImage
                       src={entry.photo.src}
                       alt={entry.photo.alt}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                     <span
                       aria-hidden="true"
@@ -279,11 +276,11 @@ export function PhotoGallerySection({
               {/* Photo frame */}
               <div className="relative w-full rounded-2xl border border-[#E8B4C4]/40 bg-[#F7EDEA] p-2.5 sm:p-4 shadow-2xl">
                 <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl bg-[#140E0A]">
-                  <img
+                  <ProtectedImage
                     src={currentLightboxPhoto.src}
                     alt={currentLightboxPhoto.alt}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-contain"
+                    fit="contain"
+                    className="h-full w-full"
                   />
                 </div>
                 <div className="mt-3.5 px-2 text-left text-[#3D1E18]">

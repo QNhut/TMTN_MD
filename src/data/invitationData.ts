@@ -46,7 +46,7 @@ export const INVITATION_DATA = {
   },
   placeholders: {
     portrait: {
-      imageUrl: '/assets/aistudio/175780_H006_______H002-18________aac72fef.jpg',
+      imageUrl: '/api/media?id=1',
       alt: 'Nguyễn Thị Mộng Diễm cầm điện thoại cổ điển dưới bầu trời sao cùng bó hoa ly hồng',
       desktopLabel: 'KHUNG ẢNH CHÂN DUNG 3:2',
       desktopSizeHint: 'Kích thước khuyến nghị: 1200 × 800 px (Tỷ lệ 3:2)',
@@ -73,7 +73,7 @@ export const INVITATION_DATA = {
     photos: [
       {
         id: 'call-under-stars',
-        src: '/assets/aistudio/175780_H006_______H002-18________aac72fef.jpg',
+        src: '/api/media?id=1',
         alt: 'Nguyễn Thị Mộng Diễm cầm điện thoại cổ điển dưới bầu trời sao cùng bó hoa ly hồng',
         chapter: '01 · Lời hẹn',
         lightboxLabel: 'Lời hẹn',
@@ -86,7 +86,7 @@ export const INVITATION_DATA = {
       },
       {
         id: 'playful-roses',
-        src: '/assets/graduation-roses.jpg',
+        src: '/api/media?id=2',
         alt: 'Nguyễn Thị Mộng Diễm tinh nghịch ôm bó hoa hồng đỏ thủ công trong lễ phục tốt nghiệp dưới bầu trời sao',
         chapter: '01 · Sắc đỏ tháng Mười Hai',
         lightboxLabel: 'Sắc đỏ tháng Mười Hai',
@@ -99,7 +99,7 @@ export const INVITATION_DATA = {
       },
       {
         id: 'serene-smile',
-        src: '/assets/aistudio/175930_H006_______H002-18________b4448c54.jpg',
+        src: '/api/media?id=3',
         alt: 'Nguyễn Thị Mộng Diễm nhắm mắt mỉm cười dịu dàng bên bó hoa ly hồng dưới bầu trời sao',
         chapter: '02 · Bình yên',
         lightboxLabel: 'Bình yên',
@@ -112,7 +112,7 @@ export const INVITATION_DATA = {
       },
       {
         id: 'joyful-keepsake',
-        src: '/assets/aistudio/175800_H006_______H002-18________213a82f8.jpg',
+        src: '/api/media?id=4',
         alt: 'Nguyễn Thị Mộng Diễm rạng rỡ trong áo tốt nghiệp xanh navy và dải lụa đỏ',
         chapter: '03 · Rạng rỡ',
         lightboxLabel: 'Rạng rỡ',

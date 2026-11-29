@@ -113,8 +113,16 @@ export default function App() {
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'F12') {
+        event.preventDefault();
+        return;
+      }
       if (isEditableTarget(event.target)) return;
       const key = event.key.toLowerCase();
+      if ((event.ctrlKey || event.metaKey) && event.shiftKey && ['i', 'j', 'c'].includes(key)) {
+        event.preventDefault();
+        return;
+      }
       if ((event.ctrlKey || event.metaKey) && ['c', 'a', 's', 'u', 'p'].includes(key)) {
         event.preventDefault();
       }
