@@ -235,11 +235,11 @@ export const INVITATION_DATA = {
   },
   audio: {
     /**
-     * Nhạc nền piano cổ điển: Claude Debussy – Clair de Lune (Laurens Goedhart, CC-BY 3.0).
+     * Nhạc nền tươi sáng, hân hoan: Canon in D Major – Johann Pachelbel (Kevin MacLeod, CC-BY 3.0).
      * Khi để null, nút nhạc nền sẽ phát giai điệu hộp nhạc tạo bằng Web Audio API.
      */
-    customAudioUrl: '/assets/clair-de-lune.mp3' as string | null,
-    trackTitle: 'Clair de Lune – Claude Debussy',
+    customAudioUrl: '/assets/canon-in-d.mp3' as string | null,
+    trackTitle: 'Canon in D Major – Pachelbel',
   },
   navLinks: [
     { href: '#letter', label: 'Lời mời' },
