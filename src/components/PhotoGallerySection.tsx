@@ -139,7 +139,7 @@ export function PhotoGallerySection({
                 </p>
                 <button
                   type="button"
-                  onClick={() => onSelectPhoto(leadMoment.fullIndex)}
+                  onClick={() => onSelectPhoto(0)}
                   className="hidden lg:inline-flex mt-6 min-h-[44px] cursor-pointer items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase text-[#E8B4C4] underline-offset-4 transition-colors hover:text-[#F5F3F0] hover:underline"
                 >
                   <span>Xem trọn vẹn khung hình</span>
@@ -222,10 +222,10 @@ export function PhotoGallerySection({
           {...revealItem(0.18)}
           className="mt-10 sm:mt-16 flex flex-col items-center text-center"
         >
-          {leadMoment && (
+          {allPhotos.length > 0 && (
             <button
               type="button"
-              onClick={() => onSelectPhoto(leadMoment.fullIndex)}
+              onClick={() => onSelectPhoto(0)}
               className="lg:hidden mb-6 inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase text-[#E8B4C4] underline-offset-4 transition-colors hover:text-[#F5F3F0] hover:underline"
             >
               <span>Xem trọn vẹn khung hình</span>
