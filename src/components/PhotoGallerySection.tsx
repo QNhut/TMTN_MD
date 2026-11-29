@@ -140,7 +140,7 @@ export function PhotoGallerySection({
                 <button
                   type="button"
                   onClick={() => onSelectPhoto(leadMoment.fullIndex)}
-                  className="mt-4 lg:mt-6 inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase text-[#E8B4C4] underline-offset-4 transition-colors hover:text-[#F5F3F0] hover:underline"
+                  className="hidden lg:inline-flex mt-6 min-h-[44px] cursor-pointer items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase text-[#E8B4C4] underline-offset-4 transition-colors hover:text-[#F5F3F0] hover:underline"
                 >
                   <span>Xem trọn vẹn khung hình</span>
                   <Expand className="h-3.5 w-3.5" aria-hidden="true" />
@@ -217,11 +217,21 @@ export function PhotoGallerySection({
           </div>
         </div>
 
-        {/* Quiet poetic footnote */}
+        {/* Quiet poetic footnote + mobile fullscreen gallery button at the bottom */}
         <motion.div
           {...revealItem(0.18)}
-          className="mt-12 sm:mt-16 flex flex-col items-center text-center"
+          className="mt-10 sm:mt-16 flex flex-col items-center text-center"
         >
+          {leadMoment && (
+            <button
+              type="button"
+              onClick={() => onSelectPhoto(leadMoment.fullIndex)}
+              className="lg:hidden mb-6 inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase text-[#E8B4C4] underline-offset-4 transition-colors hover:text-[#F5F3F0] hover:underline"
+            >
+              <span>Xem trọn vẹn khung hình</span>
+              <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          )}
           <LilyCrest className="mb-3 h-6 w-24 text-[#E8B4C4]/55" />
           <p className="text-xs tracking-[0.12em] text-[#E8B4C4]/70">
             {INVITATION_DATA.gallery.lightboxHint}
