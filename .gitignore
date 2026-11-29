@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Dữ liệu RSVP lưu local (thông tin cá nhân khách mời) – không đẩy lên GitHub
+data/
+
+# Vercel
+.vercel
+
+# File tạm của AI Studio (ảnh chụp màn hình, không cần cho website)
+.aistudio/

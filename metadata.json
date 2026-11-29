@@ -1,0 +1,6 @@
+{
+  "name": "Thiệp Mời Tốt Nghiệp – Nguyễn Thị Mộng Diễm",
+  "description": "A Little Note Under The Stars – Thiệp mời lễ tốt nghiệp đại học của Nguyễn Thị Mộng Diễm vào 10:30, Thứ Ba, ngày 08 tháng 12 năm 2026 tại Nhà hát Hòa Bình, TP. Hồ Chí Minh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

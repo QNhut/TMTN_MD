@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-letter: "Lora", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-night: #140E0A;
+  --color-burgundy: #54251A;
+  --color-wine: #9C2527;
+  --color-satin: #B33235;
+  --color-navy: #121C30;
+  --color-blush: #E8B4C4;
+  --color-ivory: #F7EDEA;
+  --color-pearl: #F5F3F0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #140E0A;
+    color: #F5F3F0;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #140E0A;
+    color: #F5F3F0;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Accessible keyboard focus indicator (2px visible focus ring per spec) */
+  :focus-visible {
+    outline: 2px solid #E8B4C4;
+    outline-offset: 3px;
+  }
+}
+
+/* Continuous starry vintage celestial sky backdrop spanning the entire page */
+.celestial-backdrop {
+  background-color: #140E0A;
+  background-image:
+    radial-gradient(ellipse 80% 620px at 50% 240px, rgba(84, 37, 26, 0.72) 0%, rgba(84, 37, 26, 0.26) 52%, rgba(20, 14, 10, 0) 80%),
+    radial-gradient(ellipse 70% 560px at 84% 38%, rgba(84, 37, 26, 0.44) 0%, rgba(20, 14, 10, 0) 74%),
+    radial-gradient(ellipse 72% 580px at 18% 64%, rgba(84, 37, 26, 0.42) 0%, rgba(20, 14, 10, 0) 74%),
+    radial-gradient(ellipse 78% 520px at 52% 94%, rgba(84, 37, 26, 0.5) 0%, rgba(20, 14, 10, 0) 76%);
+}
+
+/* Lightweight vintage film micro-stipple & soft vignette (zero SVG filter lag) */
+.film-grain-layer {
+  background-image:
+    radial-gradient(rgba(245, 243, 240, 0.045) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(232, 180, 196, 0.03) 0.75px, transparent 0.75px);
+  background-size: 28px 28px, 44px 44px;
+  background-position: 0 0, 14px 19px;
+}
+
+.vignette-overlay {
+  background: radial-gradient(circle at 50% 50%, transparent 56%, rgba(10, 6, 4, 0.48) 100%);
+}
+
+/* Subtle ivory fine cotton stationery texture */
+.ivory-paper-texture {
+  background-color: #F7EDEA;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(232, 180, 196, 0.18), transparent 46%),
+    radial-gradient(circle at 86% 88%, rgba(156, 37, 39, 0.07), transparent 48%),
+    radial-gradient(rgba(84, 37, 26, 0.035) 0.6px, transparent 0.6px);
+  background-size: auto, auto, 18px 18px;
+}
+
+/* Subtle star twinkle animation (35% -> 75% -> 35%, 3.5s-5s alternate) */
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes float-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(10px, -16px, 0) rotate(12deg);
+    opacity: 0.55;
+  }
+}
+
+.animate-star-twinkle {
+  animation-name: star-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: opacity, transform;
+}
+
+.animate-float-drift {
+  animation-name: float-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: opacity, transform;
+}
+
+/* 3D envelope helpers */
+.envelope-scene {
+  perspective: 1100px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+
+/* Premium interactive card & button micro-interactions (<= 200ms) */
+.premium-card {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease-out;
+}
+
+.premium-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(232, 180, 196, 0.28);
+}
+
+.btn-wine {
+  background-color: #9C2527;
+  color: #F5F3F0;
+  transition: background-color 160ms ease-out, transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease-out;
+}
+
+.btn-wine:hover:not(:disabled) {
+  background-color: #B33235;
+  transform: scale(1.015);
+  box-shadow: 0 10px 26px -8px rgba(179, 50, 53, 0.55);
+}
+
+.btn-wine:active:not(:disabled) {
+  transform: scale(0.98);
+  transition-duration: 100ms;
+}
+
+.btn-outline-navy {
+  border: 1px solid rgba(232, 180, 196, 0.4);
+  color: #F5F3F0;
+  background-color: transparent;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-outline-navy:hover:not(:disabled) {
+  background-color: rgba(232, 180, 196, 0.12);
+  border-color: rgba(232, 180, 196, 0.72);
+  transform: scale(1.015);
+}
+
+.btn-outline-navy:active:not(:disabled) {
+  transform: scale(0.98);
+  transition-duration: 100ms;
+}
+
+/* Reduced motion support: disables stars, particles, smooth scroll, and hover lifts */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-star-twinkle,
+  .animate-float-drift {
+    animation: none !important;
+    opacity: 0.45 !important;
+  }
+
+  .premium-card:hover,
+  .btn-wine:hover:not(:disabled),
+  .btn-outline-navy:hover:not(:disabled) {
+    transform: none !important;
+  }
+}
