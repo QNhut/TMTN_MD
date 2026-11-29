@@ -39,7 +39,8 @@ const PORT = Number(process.env.PORT) || 3000;
 const ENV_FILE_PATH = path.resolve(__dirname, '.env');
 const ENV_LOCAL_FILE_PATH = path.resolve(__dirname, '.env.local');
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
-const RATE_LIMIT_MAX_REQUESTS = 20;
+const RATE_LIMIT_MAX_REQUESTS = 5;
+const MAX_BUCKETS = 2000;
 
 const ipBuckets = new Map<string, { count: number; resetAt: number }>();
 let writeChain: Promise<void> = Promise.resolve();
@@ -157,6 +158,15 @@ async function syncRsvpToGoogleSheet(
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
+  if (ipBuckets.size >= MAX_BUCKETS) {
+    for (const [key, val] of ipBuckets) {
+      if (now >= val.resetAt) ipBuckets.delete(key);
+    }
+    if (ipBuckets.size >= MAX_BUCKETS) {
+      const oldestKey = ipBuckets.keys().next().value;
+      if (oldestKey) ipBuckets.delete(oldestKey);
+    }
+  }
   const bucket = ipBuckets.get(ip);
   if (!bucket || now >= bucket.resetAt) {
     ipBuckets.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
@@ -209,35 +219,45 @@ async function createServer() {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '16kb' }));
-
-  app.get('/api/health', async (_req, res) => {
-    const sheetConfig = await getGoogleSheetConfig();
-    res.json({
-      ok: true,
-      googleSheetConfigured: Boolean(sheetConfig.webhookUrl),
-    });
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader(
+      'Permissions-Policy',
+      'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+    );
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    next();
   });
+  app.use(express.json({ limit: '8kb' }));
 
-  app.get('/api/rsvp/summary', async (_req, res) => {
-    try {
-      const records = await readRsvpRecords();
-      const attendingCount = records.filter((r) => r.attendance === 'attending').length;
-      res.json({
-        totalCount: records.length,
-        attendingCount,
-      });
-    } catch {
-      res.status(500).json({ error: 'Không thể tải thông tin tổng hợp lúc này.' });
-    }
+  app.get('/api/health', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ ok: true });
   });
 
   app.post('/api/rsvp', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
     const clientIp = req.ip || 'unknown';
     if (!checkRateLimit(clientIp)) {
       res.status(429).json({
         code: 'RATE_LIMITED',
         error: 'Bạn thao tác hơi nhanh. Vui lòng thử lại sau ít phút nhé.',
+      });
+      return;
+    }
+
+    // Chặn bot tự điền trường honeypot ẩn
+    if (
+      req.body &&
+      typeof req.body === 'object' &&
+      typeof (req.body as Record<string, unknown>).website === 'string' &&
+      ((req.body as Record<string, unknown>).website as string).trim().length > 0
+    ) {
+      res.status(400).json({
+        code: 'VALIDATION_ERROR',
+        error: 'Yêu cầu không hợp lệ.',
       });
       return;
     }

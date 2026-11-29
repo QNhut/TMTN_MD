@@ -22,6 +22,7 @@ export function RsvpSection({ reducedMotion }: RsvpSectionProps) {
   const [name, setName] = useState('');
   const [attendance, setAttendance] = useState<AttendanceStatus | null>('attending');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
   const [fieldErrors, setFieldErrors] = useState<RsvpValidationErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -50,6 +51,7 @@ export function RsvpSection({ reducedMotion }: RsvpSectionProps) {
           name: validation.data.name,
           attendance: validation.data.attendance,
           message: validation.data.message,
+          website,
         }),
       });
 
@@ -175,6 +177,20 @@ export function RsvpSection({ reducedMotion }: RsvpSectionProps) {
           </motion.div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="relative z-10 space-y-6">
+            {/* Invisible honeypot field to block automated spam bots */}
+            <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0">
+              <label htmlFor="rsvp-website">Website</label>
+              <input
+                id="rsvp-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
+            </div>
+
             {/* Guest Full Name */}
             <div>
               <label
